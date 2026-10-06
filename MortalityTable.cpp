@@ -7,6 +7,11 @@
 #include <fstream>
 #include <iomanip>
 
+bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale);
+
+MortalityTable::MortalityTable() {
+    loadMortalityTable(qx_male, qx_female);
+}
 
 double MortalityTable::qx(int age, Sex sex) const {
     if (sex == Sex::Male)

@@ -15,6 +15,8 @@ class MortalityTable
     public:
         static constexpr double RADIX = 100000.0;
 
+        MortalityTable();
+
         /**
          *
          * @param age Current age
