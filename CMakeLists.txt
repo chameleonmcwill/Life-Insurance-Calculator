@@ -6,4 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(include)
 
-add_executable(main main.cpp MortalityTable.cpp)
+add_executable(main main.cpp MortalityTable.cpp
+        Policy.cpp
+        Policy.h
+        PolicyHolder.cpp
+        PolicyHolder.h
+        Portfolio.cpp
+        Portfolio.h)
