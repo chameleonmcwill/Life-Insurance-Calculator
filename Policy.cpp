@@ -20,22 +20,22 @@ double Policy::annualPremium() const      // single premium / annuity factor
  {
   return netSinglePremium();
  }
-
+ // TODO: finish logic for this function
 }
 
 double Policy::reserve(int t) const       // prospective reserve at year t
 {
-
+ // TODO
 }
 
 std::string Policy::serialize() const     // one CSV line for saving
 {
-
+ // TODO
 }
 
 std::string Policy::describe() const      // text for the menu and reports
 {
-
+ // TODO
 }
 
 // getters
