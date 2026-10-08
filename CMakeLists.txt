@@ -12,4 +12,10 @@ add_executable(main main.cpp MortalityTable.cpp
         PolicyHolder.cpp
         PolicyHolder.h
         Portfolio.cpp
-        Portfolio.h)
+        Portfolio.h
+        TermLife.cpp
+        TermLife.h
+        WholeLife.cpp
+        WholeLife.h
+        Annuity.cpp
+        Annuity.h)
