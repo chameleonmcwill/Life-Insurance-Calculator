@@ -33,6 +33,10 @@ public:
     int getTerm() const;
     int getPremiumYears() const;
 
+protected:
+    double annuityDue(int age, int years) const;
+    double discount() const;
+
 private:
 
     int id;
