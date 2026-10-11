@@ -4,6 +4,7 @@
 
 #include "Policy.h"
 #include <complex>
+#include <iomanip>
 using std::pow, std::max;
 
 Policy::Policy() {
@@ -45,7 +46,18 @@ double Policy::reserve(const int t) const {
 
 // one CSV line for saving
 std::string Policy::serialize() const {
- // TODO
+    std::ostringstream out;
+    out << std::setprecision(10)
+        << typeName() << ','
+        << id << ','
+        << holder.getName() << ','
+        << holder.getAge() << ','
+        << sexToString(holder.getSex()) << ','
+        << faceAmount << ','
+        << interestRate << ','
+        << term << ','
+        << premiumYears;
+    return out.str();
 }
 
 // text for the menu and reports

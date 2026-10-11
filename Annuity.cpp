@@ -5,6 +5,10 @@
 #include "Annuity.h"
 #include <cmath>
 
+Annuity::Annuity(int id, const Policyholder& holder, double faceAmount,
+                 double interestRate, int term)
+    : Policy(id, holder, faceAmount, interestRate, term, 0) {}
+
 double Annuity::benefitAPV(int age, int remainingYears) const {
     double benefit = 0;
     const double v = discount();

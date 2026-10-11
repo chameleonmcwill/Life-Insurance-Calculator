@@ -8,26 +8,28 @@
 #include "MortalityTable.h"
 #include "Policy.h"
 #include <memory>
+#include <optional>
 
 class Portfolio
 {
     public:
     Portfolio();
     void addPolicy(std::unique_ptr<Policy> policy);
-    const Policy* getPolicy(int id);
+    std::optional<Policy*> getPolicy(int id) const;
     bool removePolicy(int id);
     std::size_t size() const;
-    int nextId() const;
+    int getNextId();
     double totalSinglePremium() const;
-    double totalReserve() const;
+    double totalReserve(int t) const;
     bool savePortfolio(const std::string& path) const;
     bool loadPortfolio(const std::string& path, std::string& errorMessage);
     std::unique_ptr<Policy> createPolicy(const std::string& line) const;
     bool exportReport(const std::string& path, int t) const;
 
 private:
-    MortalityTable mortalityTable;
+    MortalityTable* mortalityTable;
     std::vector<std::unique_ptr<Policy>> policies;
+    int currentId;
 };
 
 

@@ -9,6 +9,9 @@
 class Annuity : public Policy
 {
 public:
+
+    Annuity(int id, const Policyholder& holder, double faceAmount,
+                     double interestRate, int term);
     double benefitAPV(int age, int remainingYears) const;
 
     std::string typeName() const override;

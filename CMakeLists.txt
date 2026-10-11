@@ -18,4 +18,5 @@ add_executable(main main.cpp MortalityTable.cpp
         WholeLife.cpp
         WholeLife.h
         Annuity.cpp
-        Annuity.h)
+        Annuity.h
+        Sex.cpp)

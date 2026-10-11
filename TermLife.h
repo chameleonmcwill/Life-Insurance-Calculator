@@ -10,6 +10,8 @@
 class TermLife : public Policy
 {
 public:
+    TermLife(int id, const Policyholder& holder, double faceAmount,
+             double interestRate, int term, int premiumYears);
 
     double benefitAPV(int age, int remainingYears) const override;
 

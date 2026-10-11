@@ -13,8 +13,7 @@ class WholeLife : public Policy
     public:
 
     explicit WholeLife(int id, const Policyholder& holder, double faceAmount,
-                 double interestRate, int premiumYears,
-                 const MortalityTable* table);
+                 double interestRate, int premiumYears);
     double benefitAPV(int age, int remainingYears) const override;
 
     std::string typeName() const override;
