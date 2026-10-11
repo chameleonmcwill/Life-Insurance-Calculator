@@ -8,7 +8,7 @@
 #include <string>
 #include "Sex.h"
 
-class PolicyHolder
+class Policyholder
 {
 
     public:
@@ -16,7 +16,7 @@ class PolicyHolder
      * Default constructor
      * Populates with my personal information
      */
-    PolicyHolder();
+    Policyholder();
 
     /**
      * Constructor
@@ -24,7 +24,7 @@ class PolicyHolder
      * @param a Age of the holder at issue
      * @param s Sex of the holder
      */
-    PolicyHolder(std::string n, int a, Sex s);
+    Policyholder(std::string n, int a, Sex s);
 
     // getters
 

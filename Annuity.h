@@ -4,10 +4,14 @@
 
 #ifndef M2OEP_ANNUITY_H
 #define M2OEP_ANNUITY_H
+#include "Policy.h"
 
-
-class Annuity
+class Annuity : public Policy
 {
+public:
+    double benefitAPV(int age, int remainingYears) const;
+
+    std::string typeName() const override;
 };
 
 

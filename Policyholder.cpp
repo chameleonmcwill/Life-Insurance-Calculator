@@ -2,15 +2,15 @@
 // Created by mcwil on 10/6/2026.
 //
 
-#include "PolicyHolder.h"
+#include "Policyholder.h"
 
-PolicyHolder::PolicyHolder() {
+Policyholder::Policyholder() {
     name = "Camille McWilliams";
     age = 20;
     sex = Sex::Female;
 }
 
-PolicyHolder::PolicyHolder(std::string n, int a, Sex s) {
+Policyholder::Policyholder(std::string n, int a, Sex s) {
     name = std::move(n);
     age = a;
     sex = s;
@@ -18,15 +18,15 @@ PolicyHolder::PolicyHolder(std::string n, int a, Sex s) {
 
 // getters
 
-std::string PolicyHolder::getName() const {
+std::string Policyholder::getName() const {
     return name;
 }
 
-int PolicyHolder::getAge() const {
+int Policyholder::getAge() const {
     return age;
 }
 
-Sex PolicyHolder::getSex() const {
+Sex Policyholder::getSex() const {
     return sex;
 }
 

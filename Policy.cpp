@@ -10,6 +10,18 @@ Policy::Policy() {
 
 }
 
+Policy::Policy(int id, const Policyholder& holder, double faceAmount, double interestRate,
+        int term, int premiumYears) {
+    this->id = id;
+    this->holder = holder;
+    this->faceAmount = faceAmount;
+    this->interestRate = interestRate;
+    this->term = term;
+    this->premiumYears = premiumYears;
+    mortalityTable = new MortalityTable();
+
+}
+
 // --- shared logic, overridable where a product differs ---
 double Policy::netSinglePremium() const {
     return benefitAPV(holder.getAge(), term);
@@ -45,7 +57,7 @@ double Policy::annuityDue(const int age, const int years) const {
     if (years <= 0)
         return 0;
     int a = 0;
-    double v = discount();
+    const double v = discount();
 
     for (int k = 0; k < years; k++)
     {
@@ -63,7 +75,7 @@ int Policy::getId() const {
     return id;
 }
 
-PolicyHolder Policy::getPolicyHolder() const {
+Policyholder Policy::getPolicyHolder() const {
     return holder;
 }
 

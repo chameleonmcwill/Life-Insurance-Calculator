@@ -6,12 +6,14 @@
 #define M2OEP_POLICY_H
 
 
-#include "PolicyHolder.h"
 #include "MortalityTable.h"
+#include "Policyholder.h"
 
 class Policy
 {
 public:
+    Policy( int id, const Policyholder& holder, double faceAmount, double interestRate,
+        int term, int premiumYears);
     Policy();
     virtual ~Policy() = default;
 
@@ -27,7 +29,7 @@ public:
 
     // getters
     int getId() const;
-    PolicyHolder getPolicyHolder() const;
+    Policyholder getPolicyHolder() const;
     double getFaceAmount() const;
     double getInterestRate() const;
     int getTerm() const;
@@ -36,14 +38,11 @@ public:
 protected:
     double annuityDue(int age, int years) const;
     double discount() const;
-
-private:
-
+    const MortalityTable* mortalityTable;
     int id;
-    PolicyHolder holder;
+    Policyholder holder;
     double faceAmount, interestRate;
     int term, premiumYears;
-    const MortalityTable* mortalityTable;
 
 
 };

@@ -4,14 +4,16 @@
 
 #ifndef M2OEP_TERMLIFE_H
 #define M2OEP_TERMLIFE_H
+#include "Policy.h"
 
 
-class TermLife
+class TermLife : public Policy
 {
 public:
-    TermLife();
 
-private:
+    double benefitAPV(int age, int remainingYears) const override;
+
+    std::string typeName() const override;
 
 };
 

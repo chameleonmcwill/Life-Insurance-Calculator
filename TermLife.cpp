@@ -3,3 +3,21 @@
 //
 
 #include "TermLife.h"
+#include <cmath>
+
+double TermLife::benefitAPV(int age, int remainingYears) const {
+    double benefit = 0;
+    const double v = discount();
+    const Sex s = holder.getSex();
+    for (int k = 0; k < term; ++k )
+    {
+        benefit += std::pow(v, k+1) * mortalityTable->tpx(age, k,  s) * mortalityTable->qx(age + k, s);
+    }
+
+    return faceAmount * benefit;
+
+}
+
+std::string TermLife::typeName() const{
+    return "TermLife";
+}
