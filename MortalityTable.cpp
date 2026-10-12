@@ -61,7 +61,6 @@ bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale) {
     fileIn.open("mortality_table.csv");
     if (fileIn)
     {
-        std::cout << "File opened! " << std::endl;
         std::string header, newline, male, female;
         // Grabbing the header
         getline(fileIn, header);
@@ -74,7 +73,6 @@ bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale) {
 
             if (fileIn)
             {
-                std::cout << "male=[" << male << "] female=[" << female << "]" << std::endl;
                 vmale.push_back(std::stod(male));
                 vfemale.push_back(std::stod(female));
             }
