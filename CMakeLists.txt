@@ -20,3 +20,6 @@ add_executable(main main.cpp MortalityTable.cpp
         Annuity.cpp
         Annuity.h
         Sex.cpp)
+
+
+file(COPY mortality_table.csv DESTINATION ${CMAKE_BINARY_DIR})

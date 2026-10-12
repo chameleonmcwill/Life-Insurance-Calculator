@@ -38,6 +38,13 @@ double Policy::annualPremium() const {
 
 // prospective reserve at year t
 double Policy::reserve(const int t) const {
+    if (t < 0 || t > term) {
+        throw std::invalid_argument("reserve: t must be between 0 and the term");
+    }
+    if (t == term)
+    {
+        return 0.0; // Coverage ends
+    }
     const double future_benefits = benefitAPV(holder.getAge() +t, term - t);
     const int premium_remaining = max(premiumYears-t, 0);
     const double future_premiums = annualPremium() * annuityDue(holder.getAge() +t, premium_remaining);
@@ -62,7 +69,26 @@ std::string Policy::serialize() const {
 
 // text for the menu and reports
 std::string Policy::describe() const {
- // TODO
+    std::ostringstream out;
+    out << std::fixed << std::setprecision(2);
+
+    out << "[" << typeName() << " #" << id << "] "
+        << holder.getName() << " (age " << holder.getAge()
+        << ", " << sexToString(holder.getSex()) << ")\n"
+        << "  Face amount:    $" << faceAmount << "\n"
+        << "  Interest rate:  " << (interestRate * 100.0) << "%\n"
+        << "  Coverage term:  " << term << " years\n";
+
+    if (premiumYears == 0)
+    {
+        out << "  Premium:        $" << netSinglePremium() << " (single payment)";
+    }
+    else
+    {
+        out << "  Premium years:  " << premiumYears << "\n"
+            << "  Annual premium: $" << annualPremium();
+    }
+    return out.str();
 }
 
 double Policy::annuityDue(const int age, const int years) const {

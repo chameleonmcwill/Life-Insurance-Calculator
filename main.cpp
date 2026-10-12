@@ -3,12 +3,299 @@
 //
 
 #include "MortalityTable.h"
+#include "Annuity.h"
+#include "TermLife.h"
+#include "WholeLife.h"
+#include "Policy.h"
+#include "Policyholder.h"
+#include "Portfolio.h"
+#include "Sex.h"
+#include <cmath>
+#include <iomanip>
+
 #include <iostream>
+
 using namespace std;
+
+/**
+ * Function to validate user input to only accept strict integers
+ * Any other input will reprompt the user to enter a valid choice.
+ * @param value The input from the user
+ */
+void validateIntegerInput(int& value);
+
+/**
+ * Function to only accept strict integer input within given bounds.
+ * Any non-integer input will reprompt the user, as well as any integer outside of the given bounds.
+ * @param value The input from the user
+ * @param lower Lower boundary
+ * @param upper Upper boundary
+ */
+void boundedIntegerInput(int& value, int lower, int upper);
+
+void readDouble(const std::string& prompt, double& value);
 
 int main() {
 
-    MortalityTable m;
+    Portfolio portfolio;
 
-    cout << m.maxAge() << endl;
+    cout << "=============================" << endl;
+    cout << "Life Insurance Policy Manager" << endl;
+    cout << "=============================" << endl << endl;
+
+    while (true)
+    {
+        int choice = 0;
+        cout << "1. Add a policy" << endl;
+        cout << "2. List all policies" << endl;
+        cout << "3. View a policy's premiums" << endl;
+        cout << "4. View a policy's reserve at year t" << endl;
+        cout << "5. View portfolio totals at year t" << endl;
+        cout << "6. Remove a policy" << endl;
+        cout << "7. Save portfolio to file" << endl;
+        cout << "8. Load portfolio from file" << endl;
+        cout << "9. Export valuation report" << endl;
+        cout << "10. Quit" << endl;
+
+        boundedIntegerInput(choice, 1, 10);
+
+        if (choice == 10)
+        {
+            break;
+        }
+
+        if (choice == 1)
+        {
+            cout << "Choose a policy type:" << endl;
+            cout << "1. Term Life" << endl;
+            cout << "2. Whole Life" << endl;
+            cout << "3. Annuity" << endl;
+
+            int type = 0;
+            boundedIntegerInput(type, 1, 3);
+
+            string name;
+            while (true)
+            {
+                cout << "Enter the policyholder's name: " << endl;
+                getline(cin, name);
+                if (!name.empty() && name.find(',') == string::npos)
+                    break;
+                cout << "Name can't be empty or contain commas." << endl;
+            }
+
+            int age = 0, sexChoice = 0;
+            cout << "Enter the policyholder's age: " << endl;
+            validateIntegerInput(age);
+            cout << "Enter the policyholder's sex (1 = Male, 2 = Female): " << endl;
+            boundedIntegerInput(sexChoice, 1, 2);
+            auto sex = Sex::Male;
+            sexFromInt(sexChoice, sex);
+
+            // --- policy details ---
+            double faceAmount = 0, interestRate = 0;
+            int term = 0, premiumYears = 0;
+
+            readDouble("Enter the face amount: ", faceAmount);
+            readDouble("Enter the interest rate as a decimal (e.g. 0.04 for 4%): ", interestRate);
+            if (type != 2)                        // term life and annuity choose a term
+            {
+                cout << "Enter the term in years: " << endl;
+                validateIntegerInput(term);
+            }
+            if (type != 3)                        // term life and whole life choose premium years
+            {
+                cout << "Enter the number of years premiums are paid: " << endl;
+                validateIntegerInput(premiumYears);
+            }
+
+            // The constructors reject invalid values (age/term past the table, bad rate, etc.),
+            // so catch the exception and report it instead of crashing.
+            try
+            {
+                Policyholder holder(name, age, sex);
+                unique_ptr<Policy> policy;
+
+                if (type == 1)
+                    policy = make_unique<TermLife>(portfolio.getNextId(), holder, faceAmount, interestRate, term, premiumYears);
+                else if (type == 2)
+                    policy = make_unique<WholeLife>(portfolio.getNextId(), holder, faceAmount, interestRate, premiumYears);
+                else
+                    policy = make_unique<Annuity>(portfolio.getNextId(), holder, faceAmount, interestRate, term);
+
+                portfolio.addPolicy(std::move(policy));
+                cout << "Policy added." << endl;
+            }
+        catch (const exception& e)
+        {
+            cout << "Could not add policy: " << e.what() << endl;
+        }
+        }
+        else if (choice == 2)
+        {
+            if (portfolio.getPolicies().empty())
+            {
+                cout << "No policies in the portfolio yet." << endl;
+            }
+            for (auto& policy : portfolio.getPolicies())
+            {
+                cout << policy->describe() << endl << endl;
+            }
+        } else if (choice == 3) {
+            int id = 0;
+            cout << "Enter the policy ID: " << endl;
+            validateIntegerInput(id);
+            cout << portfolio.getPolicy(id) -> describe() << endl;
+        } else if (choice == 4)
+        {
+            int id = 0, t = 0;
+            cout << "Enter the policy ID: " << endl;
+            validateIntegerInput(id);
+
+            const Policy* policy = portfolio.getPolicy(id);
+            if (policy == nullptr)
+            {
+                cout << "No policy with ID " << id << " exists." << endl;
+            }
+            else
+            {
+                // reserve(t) is only defined from 0 up to the policy's term
+                cout << "Enter t (0 to " << policy->getTerm() << "): " << endl;
+                boundedIntegerInput(t, 0, policy->getTerm());
+                cout << fixed << setprecision(2);
+                cout << "The reserve at year " << t << " is: $" << policy->reserve(t) << endl;
+            }
+        } else if (choice == 5)
+        {
+            if (portfolio.getPolicies().empty())
+            {
+                cout << "No policies in the portfolio yet." << endl;
+            }
+            else
+            {
+                int t = 0;
+                cout << "Enter the policy year (0 or higher): " << endl;
+                boundedIntegerInput(t, 0, INT_MAX);
+                cout << fixed << setprecision(2);
+                cout << "Total single premiums: $" << portfolio.totalSinglePremium() << endl;
+                cout << "Total reserve at year " << t << ": $" << portfolio.totalReserve(t) << endl;
+            }
+        } else if (choice == 6)
+        {
+            int id = 0;
+            cout << "Enter the policy ID: " << endl;
+            validateIntegerInput(id);
+            if (portfolio.removePolicy(id))
+                cout << "Policy removed." << endl;
+            else
+                cout << "Failed to remove policy." << endl;
+        } else if (choice == 7)
+        {
+            string filepath;
+            cout << "Enter the file path: " << endl;
+            getline(std::cin, filepath);
+            if (portfolio.savePortfolio(filepath))
+                cout << "Portfolio saved to " << filepath << endl;
+            else
+                cout << "Failed to save portfolio. Maybe try another filepath." << endl;
+        } else if (choice == 8)
+        {
+            string filepath, errorMessage;
+            cout << "Enter the file path: " << endl;
+            getline(cin, filepath);
+            if (portfolio.loadPortfolio(filepath, errorMessage))
+                cout << "Successfully loaded portfolio." << endl;
+            else
+                cout << "Failed to load portfolio: " << errorMessage << endl;
+        } else if (choice == 9)
+        {
+            int t = 0;
+            string filepath;
+            cout << "Enter the file path: " << endl;
+            getline(std::cin, filepath);
+            cout << "Enter year t: " << endl;
+            validateIntegerInput(t);
+            if (portfolio.exportReport(filepath, t))
+                cout << "Reported successfully exported." << endl;
+            else
+                cout << "Failed to export report." << endl;
+
+        }
+
+    }
+
+}
+
+void validateIntegerInput(int& value)
+{
+    char input[100];
+    char extra[100];
+
+    while (fgets(input, sizeof(input), stdin)) {
+        extra[0] = '\0';
+        int matched = sscanf(input, "%d%s", &value, extra);
+
+        if (matched == 1)
+            break;
+        cout << "Invalid input. Please enter a number from the list." << endl;
+    }
+};
+
+
+void boundedIntegerInput(int& value, int lower, int upper)
+{
+    while (true)
+    {
+        validateIntegerInput(value);
+        if (value >= lower && value <= upper)
+            break;
+        cout << "Invalid input. Please enter a number from the list." << endl;
+    }
+}
+
+
+
+void readDouble(const std::string& prompt, double& value) {
+    std::string input;
+
+    while (true)
+    {
+        std::cout << prompt;
+
+        if (!std::getline(std::cin, input))
+        {
+            // input stream closed (e.g. Ctrl+Z / Ctrl+D): avoid looping forever
+            throw std::runtime_error("Input stream closed");
+        }
+
+        try
+        {
+            std::size_t pos = 0;
+            const double parsed = std::stod(input, &pos);
+
+            // allow trailing spaces, but reject junk like "5abc"
+            while (pos < input.size() && std::isspace(static_cast<unsigned char>(input[pos])))
+            {
+                ++pos;
+            }
+            if (pos != input.size())
+            {
+                throw std::invalid_argument("trailing characters");
+            }
+
+            // stod accepts "nan" and "inf"; reject them
+            if (!std::isfinite(parsed))
+            {
+                throw std::invalid_argument("not a finite number");
+            }
+
+            value = parsed;   // only assigned once the input is fully valid
+            return;
+        }
+        catch (const std::exception&)
+        {
+            // thrown by stod (invalid_argument / out_of_range) or by the checks above
+            std::cout << "Invalid input. Please enter a number.\n";
+        }
+    }
 }

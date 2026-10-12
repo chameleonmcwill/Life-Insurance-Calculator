@@ -14,6 +14,12 @@ MortalityTable::MortalityTable() {
 }
 
 double MortalityTable::qx(int age, Sex sex) const {
+    if (age < 0) {
+        throw std::out_of_range("qx: negative age");
+    }
+    if (age > maxAge()) {
+        return 1.0;
+    }
     if (sex == Sex::Male)
     {
         return qx_male[age];
@@ -52,9 +58,10 @@ int MortalityTable::maxAge() const {
 bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale) {
 
     std::ifstream fileIn;
-    fileIn.open(".../mortality_table.csv");
+    fileIn.open("mortality_table.csv");
     if (fileIn)
     {
+        std::cout << "File opened! " << std::endl;
         std::string header, newline, male, female;
         // Grabbing the header
         getline(fileIn, header);
@@ -67,6 +74,7 @@ bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale) {
 
             if (fileIn)
             {
+                std::cout << "male=[" << male << "] female=[" << female << "]" << std::endl;
                 vmale.push_back(std::stod(male));
                 vfemale.push_back(std::stod(female));
             }

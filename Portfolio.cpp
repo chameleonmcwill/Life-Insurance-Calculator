@@ -24,13 +24,13 @@ void Portfolio::addPolicy(std::unique_ptr<Policy> policy) {
     policies.push_back(move(policy));
 }
 
-std::optional<Policy*> Portfolio::getPolicy(int id) const {
-    for (const auto & policy : policies)
-    {
-        if (policy->getId() == id)
-            return policy.get();
+const Policy* Portfolio::getPolicy(int id) const {
+    for (const auto& policy : policies) {
+        if (policy->getId() == id) {
+            return policy.get();    // raw pointer; the portfolio still owns it
+        }
     }
-    return nullopt;
+    return nullptr;
 }
 
 bool Portfolio::removePolicy(int id) {
@@ -43,6 +43,10 @@ bool Portfolio::removePolicy(int id) {
         }
     }
     return false;
+}
+
+std::vector<std::unique_ptr<Policy>>& Portfolio::getPolicies() {
+    return policies;
 }
 
 std::size_t Portfolio::size() const {

@@ -4,6 +4,8 @@
 
 #include "Annuity.h"
 #include <cmath>
+#include <ios>
+#include <iomanip>
 
 Annuity::Annuity(int id, const Policyholder& holder, double faceAmount,
                  double interestRate, int term)
@@ -21,4 +23,18 @@ double Annuity::benefitAPV(int age, int remainingYears) const {
 
 std::string Annuity::typeName() const {
     return "Annuity";
+}
+
+std::string Annuity::describe() const {
+    std::ostringstream out;
+    out << std::fixed << std::setprecision(2);
+
+    out << "[" << typeName() << " #" << getId() << "] "
+        << holder.getName() << " (age " << holder.getAge()
+        << ", " << sexToString(holder.getSex()) << ")\n"
+        << "  Annual payment: $" << faceAmount << "\n"
+        << "  Interest rate:  " << (interestRate * 100.0) << "%\n"
+        << "  Payment term:   " << term << " years\n"
+        << "  Purchase price: $" << netSinglePremium();
+    return out.str();
 }

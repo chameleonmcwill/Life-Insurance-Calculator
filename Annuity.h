@@ -15,6 +15,8 @@ public:
     double benefitAPV(int age, int remainingYears) const;
 
     std::string typeName() const override;
+
+    std::string describe() const override;
 };
 
 

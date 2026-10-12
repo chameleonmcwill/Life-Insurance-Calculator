@@ -43,8 +43,6 @@ protected:
     Policyholder holder;
     double faceAmount, interestRate;
     int term, premiumYears;
-
-
 };
 
 

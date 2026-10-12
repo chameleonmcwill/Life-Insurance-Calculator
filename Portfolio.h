@@ -15,8 +15,9 @@ class Portfolio
     public:
     Portfolio();
     void addPolicy(std::unique_ptr<Policy> policy);
-    std::optional<Policy*> getPolicy(int id) const;
+    const Policy* getPolicy(int id) const;
     bool removePolicy(int id);
+    std::vector<std::unique_ptr<Policy>>& getPolicies();
     std::size_t size() const;
     int getNextId();
     double totalSinglePremium() const;
