@@ -33,6 +33,11 @@ void validateIntegerInput(int& value);
  */
 void boundedIntegerInput(int& value, int lower, int upper);
 
+/**
+ * Function to get a double value from the user given a prompt
+ * @param prompt The prompt you want the user to respond to with a double
+ * @param value The variable you want the double to be stored in
+ */
 void readDouble(const std::string& prompt, double& value);
 
 int main() {
@@ -59,12 +64,12 @@ int main() {
 
         boundedIntegerInput(choice, 1, 10);
 
-        if (choice == 10)
+        if (choice == 10) // Quit
         {
             break;
         }
 
-        if (choice == 1)
+        if (choice == 1) // Add a policy
         {
             cout << "Choose a policy type:" << endl;
             cout << "1. Term Life" << endl;
@@ -92,18 +97,24 @@ int main() {
             auto sex = Sex::Male;
             sexFromInt(sexChoice, sex);
 
-            // --- policy details ---
+            // Policy details we will collect from the user
             double faceAmount = 0, interestRate = 0;
             int term = 0, premiumYears = 0;
 
+            // Get policy details based on which policy type the user selected
+
+            // ALl policies have a face amount and interest rate
             readDouble("Enter the face amount: ", faceAmount);
             readDouble("Enter the interest rate as a decimal (e.g. 0.04 for 4%): ", interestRate);
-            if (type != 2)                        // term life and annuity choose a term
+
+            // term life and annuity choose a term
+            if (type != 2)
             {
                 cout << "Enter the term in years: " << endl;
                 validateIntegerInput(term);
             }
-            if (type != 3)                        // term life and whole life choose premium years
+            // term life and whole life choose premium years
+            if (type != 3)
             {
                 cout << "Enter the number of years premiums are paid: " << endl;
                 validateIntegerInput(premiumYears);
@@ -131,7 +142,7 @@ int main() {
             cout << "Could not add policy: " << e.what() << endl;
         }
         }
-        else if (choice == 2)
+        else if (choice == 2) // List all policies
         {
             if (portfolio.getPolicies().empty())
             {
@@ -141,12 +152,13 @@ int main() {
             {
                 cout << policy->describe() << endl << endl;
             }
-        } else if (choice == 3) {
+        } else if (choice == 3) // View a policy's premiums
+        {
             int id = 0;
             cout << "Enter the policy ID: " << endl;
             validateIntegerInput(id);
             cout << portfolio.getPolicy(id) -> describe() << endl;
-        } else if (choice == 4)
+        } else if (choice == 4) // View a policy's reserve at year t
         {
             int id = 0, t = 0;
             cout << "Enter the policy ID: " << endl;
@@ -165,7 +177,7 @@ int main() {
                 cout << fixed << setprecision(2);
                 cout << "The reserve at year " << t << " is: $" << policy->reserve(t) << endl;
             }
-        } else if (choice == 5)
+        } else if (choice == 5) // View portfolio totals at year t
         {
             if (portfolio.getPolicies().empty())
             {
@@ -180,7 +192,7 @@ int main() {
                 cout << "Total single premiums: $" << portfolio.totalSinglePremium() << endl;
                 cout << "Total reserve at year " << t << ": $" << portfolio.totalReserve(t) << endl;
             }
-        } else if (choice == 6)
+        } else if (choice == 6) // Remove a policy
         {
             int id = 0;
             cout << "Enter the policy ID: " << endl;
@@ -189,7 +201,7 @@ int main() {
                 cout << "Policy removed." << endl;
             else
                 cout << "Failed to remove policy." << endl;
-        } else if (choice == 7)
+        } else if (choice == 7) // Save portfolio to a file
         {
             string filepath;
             cout << "Enter the file path: " << endl;
@@ -198,7 +210,7 @@ int main() {
                 cout << "Portfolio saved to " << filepath << endl;
             else
                 cout << "Failed to save portfolio. Maybe try another filepath." << endl;
-        } else if (choice == 8)
+        } else if (choice == 8) // Load portfolio from a file
         {
             string filepath, errorMessage;
             cout << "Enter the file path: " << endl;
@@ -207,7 +219,7 @@ int main() {
                 cout << "Successfully loaded portfolio." << endl;
             else
                 cout << "Failed to load portfolio: " << errorMessage << endl;
-        } else if (choice == 9)
+        } else if (choice == 9) // Export valuation report
         {
             int t = 0;
             string filepath;

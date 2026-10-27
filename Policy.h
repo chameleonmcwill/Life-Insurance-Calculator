@@ -12,22 +12,68 @@
 class Policy
 {
 public:
+    /**
+     *
+     * @param id
+     * @param holder
+     * @param faceAmount
+     * @param interestRate
+     * @param term
+     * @param premiumYears
+     */
     Policy( int id, const Policyholder& holder, double faceAmount, double interestRate,
         int term, int premiumYears);
+    /**
+     *
+     */
     Policy();
+    /**
+     *
+     */
     virtual ~Policy() = default;
 
+    /**
+     *
+     * @param age
+     * @param remainingYears
+     * @return
+     */
     virtual double benefitAPV(int age, int remainingYears) const = 0;
+    /**
+     *
+     * @return
+     */
     virtual std::string typeName() const = 0;
 
-    // --- shared logic, overridable where a product differs ---
+
+    /**
+     *
+     * @return
+     */
     virtual double netSinglePremium() const;   // benefitAPV(holder age, term)
+    /**
+     *
+     * @return
+     */
     virtual double annualPremium() const;      // single premium / annuity factor
+    /**
+     *
+     * @param t
+     * @return
+     */
     virtual double reserve(int t) const;       // prospective reserve at year t
+    /**
+     *
+     * @return
+     */
     virtual std::string serialize() const;     // one CSV line for saving
+    /**
+     *
+     * @return
+     */
     virtual std::string describe() const;      // text for the menu and reports
 
-    // getters
+    // Getters
     int getId() const;
     Policyholder getPolicyHolder() const;
     double getFaceAmount() const;
