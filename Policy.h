@@ -13,63 +13,71 @@ class Policy
 {
 public:
     /**
-     *
-     * @param id
-     * @param holder
-     * @param faceAmount
-     * @param interestRate
-     * @param term
-     * @param premiumYears
+     * Constructor for policy
+     * @param id ID of the policy
+     * @param holder Person who has the policy
+     * @param faceAmount Face dollar value of the policy
+     * @param interestRate Policy interest rate
+     * @param term Term/length of coverage
+     * @param premiumYears Number of years premiums will be paid
      */
     Policy( int id, const Policyholder& holder, double faceAmount, double interestRate,
         int term, int premiumYears);
+
     /**
-     *
+     * Default constructor for policy
      */
     Policy();
+
     /**
-     *
+     * Default destructor
      */
     virtual ~Policy() = default;
 
     /**
-     *
-     * @param age
-     * @param remainingYears
-     * @return
+     * Benefit actuarial present value
+     * @param age Age of the policyholder
+     * @param remainingYears Remaining coverage
+     * @return Present value of expected future payments
      */
     virtual double benefitAPV(int age, int remainingYears) const = 0;
+
     /**
-     *
-     * @return
+     * Returns the type of policy
+     * @return Overwritten for each policy type
      */
     virtual std::string typeName() const = 0;
 
 
     /**
-     *
-     * @return
+     * Returns the benefit APV overwritten for each policy type
+     * Total premiums you'll pay over the entire coverage
+     * @return APV
      */
     virtual double netSinglePremium() const;   // benefitAPV(holder age, term)
+
     /**
-     *
-     * @return
+     * Premium you'll pay per year
+     * @return Total premium / annuity due
      */
     virtual double annualPremium() const;      // single premium / annuity factor
+
     /**
-     *
-     * @param t
-     * @return
+     * Expected value of future benefits - expected value of future net premiums
+     * @param t Year of interest
+     * @return Reserve at the given year
      */
     virtual double reserve(int t) const;       // prospective reserve at year t
+
     /**
-     *
-     * @return
+     * Converts the policy information into one line for the CSV
+    * @return A string containing typeName, id, policyholder age, name, sex, face amount, interest rate, term, and premium years
      */
     virtual std::string serialize() const;     // one CSV line for saving
+
     /**
-     *
-     * @return
+     * Converts the policy information into readable text. Used to print information out to the menu and to the policy report.
+     * @return A string of the policy's information customized for each policy type.
      */
     virtual std::string describe() const;      // text for the menu and reports
 
@@ -82,7 +90,18 @@ public:
     int getPremiumYears() const;
 
 protected:
+    /**
+     *
+     * @param age
+     * @param years
+     * @return
+     */
     double annuityDue(int age, int years) const;
+
+    /**
+     *
+     * @return
+     */
     double discount() const;
     const MortalityTable* mortalityTable;
     int id;
