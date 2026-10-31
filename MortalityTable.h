@@ -15,7 +15,8 @@ class MortalityTable
     public:
         static constexpr double RADIX = 100000.0;
 
-        MortalityTable();
+        //MortalityTable();
+        static const MortalityTable& instance();
 
         /**
          *
@@ -58,6 +59,7 @@ class MortalityTable
 
 
 private:
+    MortalityTable();
     vector <double> qx_male;
     vector <double> qx_female;
 };

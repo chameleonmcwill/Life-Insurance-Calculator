@@ -5,7 +5,6 @@
 #ifndef M2OEP_PORTFOLIO_H
 #define M2OEP_PORTFOLIO_H
 
-#include "MortalityTable.h"
 #include "Policy.h"
 #include <memory>
 #include <optional>
@@ -100,8 +99,6 @@ class Portfolio
     bool exportReport(const std::string& path, int t) const;
 
 private:
-    /** Pointer to a mortality table to be used by the portfolio */
-    MortalityTable* mortalityTable;
     /** A vector of pointers to all the policies in the portfolio */
     std::vector<std::unique_ptr<Policy>> policies;
     /** The current ID number the portfolio is on */

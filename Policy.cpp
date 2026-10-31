@@ -19,7 +19,7 @@ Policy::Policy(int id, const Policyholder& holder, double faceAmount, double int
     this->interestRate = interestRate;
     this->term = term;
     this->premiumYears = premiumYears;
-    mortalityTable = new MortalityTable();
+    mortalityTable = &MortalityTable::instance();
 
 }
 

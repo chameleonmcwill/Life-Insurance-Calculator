@@ -4,14 +4,18 @@
 
 #include "WholeLife.h"
 #include <cmath>
+#include <iostream>
+#include <ostream>
 
 static int remainingLifetime(const Policyholder& holder, const MortalityTable* table);
 
 WholeLife::WholeLife(int id, const Policyholder& holder, double faceAmount,
                  double interestRate, int premiumYears)
 : Policy(id, holder, faceAmount, interestRate,
-         remainingLifetime(holder, mortalityTable),
-         premiumYears) {}
+         remainingLifetime(holder, &MortalityTable::instance()),
+         premiumYears) {
+    std::cout << "Term: " << term << std::endl;
+}
 
 
 double WholeLife::benefitAPV(int age, int remainingYears) const {

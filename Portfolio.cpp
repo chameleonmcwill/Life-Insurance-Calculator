@@ -16,7 +16,6 @@ using namespace std;
 
 
 Portfolio::Portfolio() {
-    mortalityTable = new MortalityTable();
     currentId = 0;
 }
 

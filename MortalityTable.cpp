@@ -10,7 +10,15 @@
 bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale);
 
 MortalityTable::MortalityTable() {
-    loadMortalityTable(qx_male, qx_female);
+    if (!loadMortalityTable(qx_male, qx_female) || qx_male.size() != qx_female.size() || qx_male.size() == 0)
+    {
+        throw std::runtime_error("MortalityTable load failed");
+    }
+}
+
+const MortalityTable& MortalityTable::instance() {
+    static MortalityTable table;
+    return table;
 }
 
 double MortalityTable::qx(int age, Sex sex) const {
@@ -61,15 +69,16 @@ bool loadMortalityTable(vector<double>& vmale, vector<double>& vfemale) {
     fileIn.open("mortality_table.csv");
     if (fileIn)
     {
-        std::string header, newline, male, female;
+        std::string header, newline, male, female, line;
         // Grabbing the header
         getline(fileIn, header);
 
         while (fileIn)
         {
-            getline(fileIn, male, ',');
-            getline(fileIn, female, ',');
-            getline(fileIn, newline);
+            getline(fileIn, line);
+            std::stringstream ss(line);
+            getline(ss, male, ',');
+            getline(ss, female, ',');
 
             if (fileIn)
             {
