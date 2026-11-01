@@ -11,6 +11,14 @@ Annuity::Annuity(int id, const Policyholder& holder, double faceAmount,
                  double interestRate, int term)
     : Policy(id, holder, faceAmount, interestRate, term, 0) {}
 
+double Annuity::deathBenefit() const {
+    return 0;
+}
+
+double Annuity::expectedBenefit(int t) const {
+    return getFaceAmount() * mortalityTable -> tpx(holder.getAge(), t, holder.getSex());
+}
+
 double Annuity::benefitAPV(int age, int remainingYears) const {
     double benefit = 0;
     const double v = discount();

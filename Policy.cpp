@@ -6,6 +6,7 @@
 #include <complex>
 #include <fstream>
 #include <iomanip>
+#include <algorithm>
 using std::pow, std::max;
 
 Policy::Policy() {
@@ -92,39 +93,46 @@ std::string Policy::describe() const {
     return out.str();
 }
 
-bool Policy::projection(const std::string& path) {
+bool Policy::projection(const std::string& path) const {
     std::ofstream outputFile(path);
 
     if (!outputFile.is_open()) {
         return false;
     }
 
-    int cumul_premium = 0;
-    outputFile << "policy_id, policy_type, scenario, interest_rate, year, age, survival_prob, premium_this_year, cumulative_premiums, death_benefit, value, expected_benefit, cumulative_payments_if_alive" << std::endl;
+    double cumul_premium = 0;
+    outputFile << "policy_id,policy_type,scenario,interest_rate,year,age,survival_prob,premium_this_year,cumulative_premiums,death_benefit,value,expected_benefit,cumulative_payments_if_alive" << "\n";
 
-    for (int t = 0; t < getTerm(); t++)
+    for (int t = 0; t <= term; t++)
     {
-        outputFile << getId() << ", " << typeName() << ", " << "Base 5%, " << ".05, ";
-        outputFile << t << ", ";
-        outputFile << holder.getAge() << ", ";
-        outputFile << mortalityTable -> tpx(holder.getAge(), t, holder.getSex()) << ", ";
+        outputFile << getId() << "," << typeName() << "," << "Base " << interestRate << ",";
+        outputFile << interestRate << ",";
+        outputFile << t << ",";
+        outputFile << holder.getAge() + t<< ",";
+        outputFile << mortalityTable -> tpx(holder.getAge(), t, holder.getSex()) << ",";
         if (premiumYears == 0 && t == 0)
         {
-            outputFile << netSinglePremium() << ", ";
+            outputFile << netSinglePremium() << ",";
             cumul_premium += netSinglePremium();
         }
         else if (t < premiumYears)
         {
-            outputFile << annualPremium() << ", ";
+            outputFile << annualPremium() << ",";
             cumul_premium += annualPremium();
         }
         else
-            outputFile << "0, ";
-        outputFile << cumul_premium << ", ";
+            outputFile << "0,";
+        outputFile << cumul_premium << ",";
+        outputFile << deathBenefit() << ",";
+        outputFile << expectedBenefit(t) << ",";
+        outputFile << reserve(t) << ",";
 
-
-
+        if (typeName() == "Annuity")
+            outputFile << faceAmount * std::min(t + 1, term) << "\n";
+        else
+            outputFile << "NA" << "\n";
     }
+    return true;
 
 }
 

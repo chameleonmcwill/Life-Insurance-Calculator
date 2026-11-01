@@ -22,6 +22,10 @@ public:
     TermLife(int id, const Policyholder& holder, double faceAmount,
              double interestRate, int term, int premiumYears);
 
+    double deathBenefit() const override;
+
+    double expectedBenefit(int t) const override;
+
     /**
      * Benefit APV for Term life
      * @param age Age of the policyholder

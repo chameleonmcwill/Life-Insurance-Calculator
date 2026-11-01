@@ -20,6 +20,10 @@ public:
     Annuity(int id, const Policyholder& holder, double faceAmount,
                      double interestRate, int term);
 
+    double deathBenefit() const override;
+
+    double expectedBenefit(int t) const override;
+
     /**
      * Actuarial present value for annuity
      * The expected value of the present value of future payments
@@ -27,7 +31,7 @@ public:
      * @param remainingYears Remaining years of coverage
      * @return APV for this policy
      */
-    double benefitAPV(int age, int remainingYears) const;
+    double benefitAPV(int age, int remainingYears) const override;
 
     /**
      * Returns a string of the type of policy

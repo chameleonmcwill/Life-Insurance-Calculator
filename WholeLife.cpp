@@ -15,6 +15,14 @@ WholeLife::WholeLife(int id, const Policyholder& holder, double faceAmount,
          remainingLifetime(holder, &MortalityTable::instance()),
          premiumYears) {}
 
+double WholeLife::deathBenefit() const {
+    return faceAmount;
+}
+
+double WholeLife::expectedBenefit(int t) const {
+    return faceAmount * mortalityTable -> tpx(holder.getAge(), t, holder.getSex()) * mortalityTable -> qx(holder.getAge() + t, holder.getSex());
+}
+
 
 double WholeLife::benefitAPV(int age, int remainingYears) const {
     double benefit = 0;

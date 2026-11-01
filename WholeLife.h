@@ -22,6 +22,10 @@ class WholeLife : public Policy
     explicit WholeLife(int id, const Policyholder& holder, double faceAmount,
                  double interestRate, int premiumYears);
 
+    double deathBenefit() const override;
+
+    double expectedBenefit(int t) const override;
+
     /**
      * Benefit APV for whole life
      * @param age Policyholder's age

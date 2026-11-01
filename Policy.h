@@ -42,6 +42,11 @@ public:
      */
     virtual double benefitAPV(int age, int remainingYears) const = 0;
 
+    // in Policy.h
+    virtual double deathBenefit() const = 0;                 // what the policy pays on death
+
+    virtual double expectedBenefit(int t) const = 0;         // expected payout in year t
+
     /**
      * Returns the type of policy
      * @return Overwritten for each policy type
@@ -90,7 +95,7 @@ public:
 
 protected:
 
-    bool projection(const std::string& path);
+    bool projection(const std::string& path) const;
     /**
      *
      * @param age
