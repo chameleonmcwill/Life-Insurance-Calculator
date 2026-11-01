@@ -151,6 +151,7 @@ int main() {
             for (auto& policy : portfolio.getPolicies())
             {
                 cout << policy->describe() << endl << endl;
+                policy -> projection("C:/Users/mcwil/OneDrive/.CS2300/Module 3/M3OEP-crmcwill/graphs/test.csv");
             }
         } else if (choice == 3) // View a policy's premiums
         {
@@ -232,6 +233,33 @@ int main() {
             else
                 cout << "Failed to export report." << endl;
 
+        }
+
+        // 1. Define the R executable and script location
+        // Note: If 'Rscript' is not in your system PATH, use the full absolute path
+        std::string rscript_executable = "Rscript";
+        std::string script_path = "plot_policy.R";
+
+        // 2. Define arguments you want to pass to the R script
+        std::string arg1 = "test.csv"; // CSV
+        std::string arg2 = "graphs"; // Output folder
+        std::string arg3 = "Test1"; // name
+
+        // 3. Construct the command string safely with quotes to handle potential spaces
+        std::stringstream command;
+        command << rscript_executable << " \"" << script_path << "\" \"" << arg1 << "\" \"" << arg2 << "\" \"" << arg3 << "\"";
+
+        std::string command1 = "Rscript plot_policy.R test.csv graphs \"Test\"";
+        std::string full_command = command.str();
+        std::cout << "Executing command: " << command1 << std::endl;
+
+        // 4. Call the operating system shell to run the script
+        int return_code = std::system(full_command.c_str());
+        //std::system(full_command.c_str());
+        if (return_code == 0) {
+            std::cout << "R script executed successfully." << std::endl;
+        } else {
+            std::cerr << "Error: R script execution failed with code " << return_code << std::endl;
         }
 
     }

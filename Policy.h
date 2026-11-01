@@ -85,6 +85,8 @@ public:
      */
     virtual std::string describe() const;      // text for the menu and reports
 
+    bool projection(const std::string& path) const;
+
     // Getters
     int getId() const;
     Policyholder getPolicyHolder() const;
@@ -95,7 +97,7 @@ public:
 
 protected:
 
-    bool projection(const std::string& path) const;
+
     /**
      *
      * @param age
