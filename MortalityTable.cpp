@@ -36,17 +36,16 @@ double MortalityTable::qx(int age, Sex sex) const {
 }
 
 double MortalityTable::px(int age, Sex sex) const {
-    double qx;
-    if (sex == Sex::Male)
-        qx = qx_male[age];
-    else
-        qx = qx_female[age];
-    return (1 - qx);
+    return 1.0 - qx(age, sex);
 }
 
 // survive t years from age
 double MortalityTable::tpx(int age, int t, Sex sex) const {
-    double result = 1.0;                 // 0px = 1
+    if ( t < 0 )
+    {
+        throw std::invalid_argument("tpx: negative duration");
+    }
+    double result = 1.0;
     for (int k = 0; k < t; ++k) {
         result *= px(age + k, sex);
     }

@@ -13,9 +13,7 @@ WholeLife::WholeLife(int id, const Policyholder& holder, double faceAmount,
                  double interestRate, int premiumYears)
 : Policy(id, holder, faceAmount, interestRate,
          remainingLifetime(holder, &MortalityTable::instance()),
-         premiumYears) {
-    std::cout << "Term: " << term << std::endl;
-}
+         premiumYears) {}
 
 
 double WholeLife::benefitAPV(int age, int remainingYears) const {

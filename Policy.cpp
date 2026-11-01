@@ -4,6 +4,7 @@
 
 #include "Policy.h"
 #include <complex>
+#include <fstream>
 #include <iomanip>
 using std::pow, std::max;
 
@@ -91,16 +92,55 @@ std::string Policy::describe() const {
     return out.str();
 }
 
+bool Policy::projection(const std::string& path) {
+    std::ofstream outputFile(path);
+
+    if (!outputFile.is_open()) {
+        return false;
+    }
+
+    int cumul_premium = 0;
+    outputFile << "policy_id, policy_type, scenario, interest_rate, year, age, survival_prob, premium_this_year, cumulative_premiums, death_benefit, value, expected_benefit, cumulative_payments_if_alive" << std::endl;
+
+    for (int t = 0; t < getTerm(); t++)
+    {
+        outputFile << getId() << ", " << typeName() << ", " << "Base 5%, " << ".05, ";
+        outputFile << t << ", ";
+        outputFile << holder.getAge() << ", ";
+        outputFile << mortalityTable -> tpx(holder.getAge(), t, holder.getSex()) << ", ";
+        if (premiumYears == 0 && t == 0)
+        {
+            outputFile << netSinglePremium() << ", ";
+            cumul_premium += netSinglePremium();
+        }
+        else if (t < premiumYears)
+        {
+            outputFile << annualPremium() << ", ";
+            cumul_premium += annualPremium();
+        }
+        else
+            outputFile << "0, ";
+        outputFile << cumul_premium << ", ";
+
+
+
+    }
+
+}
+
 double Policy::annuityDue(const int age, const int years) const {
     if (years <= 0)
-        return 0;
-    int a = 0;
+        return 0.0;
+
+    double a = 0.0;
     const double v = discount();
 
     for (int k = 0; k < years; k++)
     {
-        a += (pow(v, k))* k * mortalityTable->px(age, holder.getSex());
+        a += pow(v, k) *
+             mortalityTable->tpx(age, k, holder.getSex());
     }
+
     return a;
 }
 

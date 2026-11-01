@@ -48,7 +48,6 @@ public:
      */
     virtual std::string typeName() const = 0;
 
-
     /**
      * Returns the benefit APV overwritten for each policy type
      * Total premiums you'll pay over the entire coverage
@@ -90,6 +89,8 @@ public:
     int getPremiumYears() const;
 
 protected:
+
+    bool projection(const std::string& path);
     /**
      *
      * @param age
